@@ -18,7 +18,29 @@
   },
   "home": {
     "hero": {
-      "title": "Portfolio"
+      "title": "Portfolio",
+      "pitchPlaceholder": "Ajoutez une courte présentation ici.",
+      "contact": "Contact",
+      "cv": "CV",
+      "featuredProjects": "Projets sélectionnés",
+      "viewProjects": "Voir tous les projets"
+    }
+  },
+  "about": {
+    "title": "À propos",
+    "bioPlaceholder": "Ajoutez votre courte biographie ici.",
+    "skills": {
+      "title": "Compétences",
+      "placeholder": "Ajoutez vos compétences ici."
+    },
+    "languages": {
+      "title": "Langues",
+      "placeholder": "Ajoutez vos langues ici."
+    },
+    "experience": {
+      "title": "Expérience",
+      "placeholderTitle": "Expérience professionnelle",
+      "placeholder": "Ajoutez votre parcours professionnel ici."
     }
   },
   "pages": {

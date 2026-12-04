@@ -1,0 +1,29 @@
+<article>
+  <h1>{{ 'about.title' | transloco }}</h1>
+
+  <section [attr.aria-label]="'about.title' | transloco">
+    <p class="placeholder">{{ 'about.bioPlaceholder' | transloco }}</p>
+  </section>
+
+  <div class="details-grid">
+    <section>
+      <h2>{{ 'about.skills.title' | transloco }}</h2>
+      <p>{{ 'about.skills.placeholder' | transloco }}</p>
+    </section>
+
+    <section>
+      <h2>{{ 'about.languages.title' | transloco }}</h2>
+      <p>{{ 'about.languages.placeholder' | transloco }}</p>
+    </section>
+  </div>
+
+  <section>
+    <h2>{{ 'about.experience.title' | transloco }}</h2>
+    <ol class="timeline">
+      <li>
+        <h3>{{ 'about.experience.placeholderTitle' | transloco }}</h3>
+        <p>{{ 'about.experience.placeholder' | transloco }}</p>
+      </li>
+    </ol>
+  </section>
+</article>

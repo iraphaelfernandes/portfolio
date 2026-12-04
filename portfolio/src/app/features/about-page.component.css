@@ -1,0 +1,81 @@
+:host {
+  display: block;
+}
+
+article {
+  max-width: 1100px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  margin-bottom: 2rem;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 500;
+}
+
+h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 500;
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+section {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+section + section {
+  margin-top: 1.5rem;
+}
+
+.details-grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-block: 1.5rem;
+}
+
+.details-grid section {
+  margin-top: 0;
+}
+
+.placeholder,
+.details-grid p,
+.timeline p {
+  color: var(--muted);
+}
+
+.timeline {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline li {
+  border-left: 2px solid var(--accent);
+  padding-left: 1rem;
+}
+
+.timeline h3 {
+  margin-bottom: 0.5rem;
+}
+
+@media (min-width: 48rem) {
+  .details-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

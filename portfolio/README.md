@@ -30,7 +30,7 @@ npm run e2e
 
 The production build prerenders the configured routes to `dist/portfolio/browser`.
 
-The shared shell includes the dark/light theme control, an English/French language toggle, responsive navigation, and the initial design tokens. Theme choice follows the system preference by default and is saved in browser storage when changed. The UI supports `/en/...` and `/fr/...` routes; `/` selects the saved language or detects French from the browser language. Current shell strings are in `src/assets/i18n/`, with checks for matching keys and missing references. The Projects route lists validated Markdown case studies; About has a translated heading placeholder until its content milestone.
+The shared shell includes the dark/light theme control, an English/French language toggle, responsive navigation, and the initial design tokens. Theme choice follows the system preference by default and is saved in browser storage when changed. The UI supports `/en/...` and `/fr/...` routes; `/` selects the saved language or detects French from the browser language. Current shell strings are in `src/assets/i18n/`, with checks for matching keys and missing references. The Projects route lists validated Markdown case studies. Home and About provide bilingual structural placeholders ready for owner-supplied content.
 
 ## Project content
 

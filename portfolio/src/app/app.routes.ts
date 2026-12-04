@@ -7,9 +7,7 @@ const localizedRoutes: Routes = [
     pathMatch: 'full',
     data: { titleKey: 'home.hero.title' },
     loadComponent: () =>
-      import('./features/localized-page.component').then(
-        ({ LocalizedPageComponent }) => LocalizedPageComponent,
-      ),
+      import('./features/home-page.component').then(({ HomePageComponent }) => HomePageComponent),
   },
   {
     path: 'projects',
@@ -31,8 +29,8 @@ const localizedRoutes: Routes = [
     path: 'about',
     data: { titleKey: 'pages.about.title' },
     loadComponent: () =>
-      import('./features/localized-page.component').then(
-        ({ LocalizedPageComponent }) => LocalizedPageComponent,
+      import('./features/about-page.component').then(
+        ({ AboutPageComponent }) => AboutPageComponent,
       ),
   },
   {

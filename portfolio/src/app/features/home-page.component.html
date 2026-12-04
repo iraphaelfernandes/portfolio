@@ -1,0 +1,31 @@
+<section class="hero">
+  <h1>{{ site.ownerName }}</h1>
+  <p class="role">{{ role() }}</p>
+  <p class="pitch">{{ 'home.hero.pitchPlaceholder' | transloco }}</p>
+
+  <nav class="actions" [attr.aria-label]="'home.hero.contact' | transloco">
+    <a [href]="site.github" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a [href]="site.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a [href]="'mailto:' + site.email">{{ 'home.hero.contact' | transloco }}</a>
+    <a [href]="cvPath()" download>{{ 'home.hero.cv' | transloco }}</a>
+  </nav>
+</section>
+
+<section class="featured" [attr.aria-labelledby]="'featured-heading'">
+  <div class="section-heading">
+    <h2 id="featured-heading">{{ 'home.hero.featuredProjects' | transloco }}</h2>
+    <a [routerLink]="['/', language(), 'projects']">
+      {{ 'home.hero.viewProjects' | transloco }}
+    </a>
+  </div>
+
+  @if (featuredProjects().length === 0) {
+    <p class="empty">{{ 'projects.empty' | transloco }}</p>
+  } @else {
+    <div class="project-grid">
+      @for (project of featuredProjects(); track project.slug) {
+        <app-project-card [project]="project" [language]="language()" />
+      }
+    </div>
+  }
+</section>

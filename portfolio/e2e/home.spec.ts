@@ -6,7 +6,7 @@ test('home shell loads with a single page heading', async ({ page }) => {
 
   await expect(page).toHaveTitle('Portfolio');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.getByRole('heading', { level: 1, name: 'Portfolio' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Raphael Fernandes' })).toBeVisible();
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
 });
 
@@ -85,7 +85,7 @@ test('root redirects to the browser language', async ({ page }) => {
 
   await expect(page).toHaveURL(/\/fr$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
-  await expect(page.getByRole('heading', { level: 1, name: 'Portfolio' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Raphael Fernandes' })).toBeVisible();
 });
 
 test('root redirect prefers a saved language over the browser language', async ({ page }) => {
@@ -122,6 +122,25 @@ test('projects route shows the translated empty state', async ({ page }) => {
 
   await page.goto('/fr/projects');
   await expect(page.getByText('Aucun projet n’a encore été publié.')).toBeVisible();
+});
+
+test('home and about pages show the bilingual skeleton', async ({ page }) => {
+  await page.goto('/en');
+
+  await expect(page.getByRole('heading', { level: 1, name: 'Raphael Fernandes' })).toBeVisible();
+  await expect(page.getByText('Software Developer')).toBeVisible();
+  await expect(page.getByText('Add a short introduction here.')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Featured projects' })).toBeVisible();
+
+  await page.goto('/en/about');
+  await expect(page.getByRole('heading', { level: 1, name: 'About' })).toBeVisible();
+  await expect(page.getByText('Add your short biography here.')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Skills' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Experience' })).toBeVisible();
+
+  await page.goto('/fr/about');
+  await expect(page.getByRole('heading', { level: 1, name: 'À propos' })).toBeVisible();
+  await expect(page.getByText('Ajoutez votre courte biographie ici.')).toBeVisible();
 });
 
 test('mobile menu opens and closes with Escape', async ({ page }) => {
