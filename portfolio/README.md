@@ -30,7 +30,29 @@ npm run e2e
 
 The production build prerenders the configured routes to `dist/portfolio/browser`.
 
-The shared shell includes the dark/light theme control, an English/French language toggle, responsive navigation, and the initial design tokens. Theme choice follows the system preference by default and is saved in browser storage when changed. The UI supports `/en/...` and `/fr/...` routes; `/` selects the saved language or detects French from the browser language. Current shell strings are in `src/assets/i18n/`, with checks for matching keys and missing references. Projects and About currently have translated route headings; their content is added in later milestones.
+The shared shell includes the dark/light theme control, an English/French language toggle, responsive navigation, and the initial design tokens. Theme choice follows the system preference by default and is saved in browser storage when changed. The UI supports `/en/...` and `/fr/...` routes; `/` selects the saved language or detects French from the browser language. Current shell strings are in `src/assets/i18n/`, with checks for matching keys and missing references. The Projects route lists validated Markdown case studies; About has a translated heading placeholder until its content milestone.
+
+## Project content
+
+Place paired case studies in `src/content/en/projects/<slug>.md` and `src/content/fr/projects/<slug>.md`. Both files must use the same slug. Front matter is validated by `npm run build:content` before every build:
+
+```yaml
+---
+title: Project title
+summary: One sentence, maximum 160 characters
+order: 1
+featured: true
+tags: ['Angular', 'TypeScript']
+stack: ['Angular', 'TypeScript']
+links:
+  repo: https://github.com/example/project
+  demo: https://example.com
+cover: /assets/projects/project.webp
+status: live
+---
+```
+
+The body uses Markdown. Recommended headings are Problem, Approach, Architecture, Decisions and trade-offs, Result, and What I would do next. The build fails if required fields are missing or the project slug does not exist in both languages.
 
 ## Cloudflare Pages
 

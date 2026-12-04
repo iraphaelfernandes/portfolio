@@ -15,8 +15,16 @@ const localizedRoutes: Routes = [
     path: 'projects',
     data: { titleKey: 'pages.projects.title' },
     loadComponent: () =>
-      import('./features/localized-page.component').then(
-        ({ LocalizedPageComponent }) => LocalizedPageComponent,
+      import('./features/projects-page.component').then(
+        ({ ProjectsPageComponent }) => ProjectsPageComponent,
+      ),
+  },
+  {
+    path: 'projects/:slug',
+    data: { titleKey: 'pages.projects.title' },
+    loadComponent: () =>
+      import('./features/project-detail.component').then(
+        ({ ProjectDetailComponent }) => ProjectDetailComponent,
       ),
   },
   {

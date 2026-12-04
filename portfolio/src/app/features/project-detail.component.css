@@ -1,0 +1,56 @@
+article {
+  max-width: 72rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 2rem;
+  color: var(--accent);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 500;
+}
+
+.summary {
+  max-width: 72ch;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.metadata {
+  display: grid;
+  gap: 1rem;
+  margin-block: 1.5rem 2rem;
+}
+
+.metadata div {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  padding: 0.75rem 1rem;
+}
+
+dt {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+dd {
+  margin: 0.25rem 0 0;
+}
+
+article > a:not(.back-link) {
+  display: inline-block;
+  margin: 0 1rem 1.5rem 0;
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+@media (min-width: 48rem) {
+  .metadata {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,55 @@
+:host {
+  display: block;
+}
+
+.project-card {
+  min-height: 15rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: 4px 4px 0 var(--border);
+  padding: 1.25rem;
+}
+
+.card-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.status {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.125rem 0.5rem;
+  color: var(--muted);
+  font-size: 0.65rem;
+}
+
+.status-live {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+p {
+  min-height: 4.8rem;
+  color: var(--muted);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 1rem;
+}
+
+a {
+  color: var(--accent);
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}

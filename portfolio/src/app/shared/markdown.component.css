@@ -1,0 +1,38 @@
+:host {
+  display: block;
+}
+
+.markdown {
+  max-width: 72ch;
+  line-height: 1.75;
+}
+
+.markdown :where(h2, h3) {
+  margin-block: 2.5rem 1rem;
+  line-height: 1.3;
+}
+
+.markdown p {
+  color: var(--text);
+}
+
+.markdown a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+.markdown pre {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-block: 1.5rem;
+  padding: 1rem;
+  box-shadow: 4px 4px 0 var(--border);
+}
+
+.markdown code:not(pre code) {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  padding: 0.125rem 0.25rem;
+}

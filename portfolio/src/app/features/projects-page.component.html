@@ -1,0 +1,38 @@
+<section>
+  <h1>{{ 'pages.projects.title' | transloco }}</h1>
+
+  @if (projects().length === 0) {
+    <p class="empty">{{ 'projects.empty' | transloco }}</p>
+  } @else {
+    <div class="filters" [attr.aria-label]="'projects.filters.label' | transloco">
+      <button
+        type="button"
+        [attr.aria-pressed]="selectedTag() === null"
+        [class.selected]="selectedTag() === null"
+        (click)="selectTag(null)"
+      >
+        {{ 'projects.filters.all' | transloco }}
+      </button>
+      @for (tag of tags(); track tag) {
+        <button
+          type="button"
+          [attr.aria-pressed]="selectedTag() === tag"
+          [class.selected]="selectedTag() === tag"
+          (click)="selectTag(tag)"
+        >
+          {{ tag }}
+        </button>
+      }
+    </div>
+
+    @if (filteredProjects().length === 0) {
+      <p class="empty">{{ 'projects.noMatches' | transloco }}</p>
+    } @else {
+      <div class="project-grid">
+        @for (project of filteredProjects(); track project.slug) {
+          <app-project-card [project]="project" [language]="language()" />
+        }
+      </div>
+    }
+  }
+</section>

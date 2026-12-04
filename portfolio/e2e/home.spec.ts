@@ -114,6 +114,16 @@ test('not-found content follows the language in the URL', async ({ page }) => {
   await expect(page.getByText('La page que vous recherchez n’existe pas.')).toBeVisible();
 });
 
+test('projects route shows the translated empty state', async ({ page }) => {
+  await page.goto('/en/projects');
+
+  await expect(page.getByRole('heading', { level: 1, name: 'Projects' })).toBeVisible();
+  await expect(page.getByText('No projects have been published yet.')).toBeVisible();
+
+  await page.goto('/fr/projects');
+  await expect(page.getByText('Aucun projet n’a encore été publié.')).toBeVisible();
+});
+
 test('mobile menu opens and closes with Escape', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/en');

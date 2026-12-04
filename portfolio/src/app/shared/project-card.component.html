@@ -1,0 +1,20 @@
+<article class="project-card">
+  <div class="card-heading">
+    <h2>{{ project().title }}</h2>
+    <span class="status" [class]="'status-' + project().status">
+      {{ 'projects.status.' + project().status | transloco }}
+    </span>
+  </div>
+
+  <p>{{ project().summary }}</p>
+
+  <div class="tags" [attr.aria-label]="'projects.tagsLabel' | transloco">
+    @for (tag of project().tags; track tag) {
+      <app-badge [label]="tag" />
+    }
+  </div>
+
+  <a [routerLink]="['/', language(), 'projects', project().slug]">
+    {{ 'projects.openCaseStudy' | transloco }}
+  </a>
+</article>

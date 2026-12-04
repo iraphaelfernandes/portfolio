@@ -32,5 +32,25 @@
   "notFound": {
     "title": "Page not found",
     "message": "The page you are looking for does not exist."
+  },
+  "projects": {
+    "empty": "No projects have been published yet.",
+    "noMatches": "No projects match this filter.",
+    "tagsLabel": "Project tags",
+    "filters": {
+      "label": "Project filters",
+      "all": "All"
+    },
+    "openCaseStudy": "Open case study",
+    "backToProjects": "Back to projects",
+    "statusLabel": "Status",
+    "stackLabel": "Stack",
+    "repository": "Repository",
+    "demo": "Demo",
+    "status": {
+      "live": "Live",
+      "archived": "Archived",
+      "in-progress": "In progress"
+    }
   }
 }

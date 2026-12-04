@@ -1,0 +1,36 @@
+<article>
+  @if (project(); as project) {
+    <a class="back-link" [routerLink]="['/', language(), 'projects']">
+      {{ 'projects.backToProjects' | transloco }}
+    </a>
+    <h1>{{ project.title }}</h1>
+    <p class="summary">{{ project.summary }}</p>
+
+    <dl class="metadata">
+      <div>
+        <dt>{{ 'projects.statusLabel' | transloco }}</dt>
+        <dd>{{ 'projects.status.' + project.status | transloco }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'projects.stackLabel' | transloco }}</dt>
+        <dd>{{ project.stack.join(', ') }}</dd>
+      </div>
+    </dl>
+
+    @if (project.links.repo) {
+      <a [href]="project.links.repo" target="_blank" rel="noopener noreferrer">
+        {{ 'projects.repository' | transloco }}
+      </a>
+    }
+    @if (project.links.demo) {
+      <a [href]="project.links.demo" target="_blank" rel="noopener noreferrer">
+        {{ 'projects.demo' | transloco }}
+      </a>
+    }
+
+    <app-markdown [markdown]="project.body" />
+  } @else {
+    <h1>{{ 'notFound.title' | transloco }}</h1>
+    <p>{{ 'notFound.message' | transloco }}</p>
+  }
+</article>

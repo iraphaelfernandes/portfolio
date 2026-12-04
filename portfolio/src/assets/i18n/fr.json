@@ -32,5 +32,25 @@
   "notFound": {
     "title": "Page introuvable",
     "message": "La page que vous recherchez n’existe pas."
+  },
+  "projects": {
+    "empty": "Aucun projet n’a encore été publié.",
+    "noMatches": "Aucun projet ne correspond à ce filtre.",
+    "tagsLabel": "Tags du projet",
+    "filters": {
+      "label": "Filtres de projets",
+      "all": "Tous"
+    },
+    "openCaseStudy": "Voir l’étude de cas",
+    "backToProjects": "Retour aux projets",
+    "statusLabel": "Statut",
+    "stackLabel": "Technologies",
+    "repository": "Dépôt",
+    "demo": "Démo",
+    "status": {
+      "live": "En ligne",
+      "archived": "Archivé",
+      "in-progress": "En cours"
+    }
   }
 }
